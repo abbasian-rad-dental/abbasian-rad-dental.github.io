@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>دکتر امیرحسین عباسیان راد | دندانپزشک در سعادت‌آباد تهران</title>
-  <meta name="description" content="مطب دندانپزشکی دکتر امیرحسین عباسیان راد در سعادت‌آباد تهران (بلوار سرو شرقی). آدرس دقیق، مسیریابی، ساعات کاری و شماره تماس نوبت‌دهی ۰۲۱۲۲۳۸۵۵۳۹.">
+  <meta name="description" content="مطب دندانپزشکی دکتر امیرحسین عباسیان راد در سعادت‌آباد تهران (بلوار سرو شرقی، خیابان بهزاد). مسیریابی با نشان، بلد و گوگل مپ، ساعات کاری و شماره نوبت‌دهی ۰۲۱۲۲۳۸۵۵۳۹.">
   <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="IR-23">
+  <meta name="geo.placename" content="Tehran, Saadat Abad">
   <link rel="canonical" href="https://abbasian-rad-dental.github.io/">
   <link rel="alternate" hreflang="fa-IR" href="https://abbasian-rad-dental.github.io/">
 
@@ -14,7 +16,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:url" content="https://abbasian-rad-dental.github.io/">
   <meta property="og:title" content="دکتر امیرحسین عباسیان راد | دندانپزشک در سعادت‌آباد تهران">
-  <meta property="og:description" content="اطلاعات مطب دندانپزشکی دکتر امیرحسین عباسیان راد در سعادت‌آباد تهران؛ آدرس، ساعات کاری و شماره نوبت‌دهی.">
+  <meta property="og:description" content="آدرس دقیق، نقشه نشان و بلد، ساعات کاری و شماره تماس مطب دندانپزشکی دکتر امیرحسین عباسیان راد در سعادت‌آباد تهران.">
 
   <!-- Fast Persian Font (jsDelivr CDN with system fallback) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -35,8 +37,14 @@
           "کلینیک دندانپزشکی دکتر امیرحسین عباسیان راد",
           "Dr. Amirhossein Abbasian Rad"
         ],
+        "description": "مطب دندانپزشکی دکتر امیرحسین عباسیان راد واقع در سعادت‌آباد تهران، بلوار سرو شرقی، خیابان بهزاد، خیابان دوازدهم علی اکبر، پلاک ۳۳.",
         "url": "https://abbasian-rad-dental.github.io/",
         "telephone": "+98-21-22385539",
+        "hasMap": "https://nshn.ir/b2_bvQcryx40Xv",
+        "sameAs": [
+          "https://balad.ir/p/4Em2TtzJILDE22",
+          "https://nshn.ir/b2_bvQcryx40Xv"
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "سعادت آباد، بلوار سرو شرقی، خیابان بهزاد، خیابان دوازدهم علی اکبر، پلاک ۳۳",
@@ -109,6 +117,9 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-soft: #f0fdfa;
+      --neshan: #1d4ed8;
+      --neshan-dark: #1e40af;
+      --balad: #2563eb;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
@@ -120,7 +131,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -138,7 +148,6 @@
       padding: 0 20px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -177,38 +186,47 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
+
+    .btn:active { transform: translateY(1px); }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
     }
-
     .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-neshan {
+      background: #1a56db;
+      color: #fff;
+    }
+    .btn-neshan:hover { background: #1e429f; }
+
+    .btn-balad {
+      background: #0284c7;
+      color: #fff;
+    }
+    .btn-balad:hover { background: #0369a1; }
 
     .btn-outline {
       background: var(--surface);
       color: var(--text);
       border-color: var(--border);
     }
-
     .btn-outline:hover {
       border-color: var(--primary);
       color: var(--primary-dark);
     }
 
-    /* Hero */
-    .hero {
-      padding: 48px 0 36px;
-    }
+    .hero { padding: 44px 0 28px; }
 
     .hero-card {
       background: linear-gradient(135deg, #ffffff 0%, var(--primary-soft) 100%);
@@ -229,7 +247,6 @@
       background: #e2e8f0;
       color: var(--text);
     }
-
     .badge.open { background: var(--open-bg); color: var(--open-text); }
     .badge.closed { background: var(--closed-bg); color: var(--closed-text); }
 
@@ -256,11 +273,10 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Sections */
-    section { padding: 24px 0; }
+    section { padding: 22px 0; }
 
     h2 {
       font-size: 1.35rem;
@@ -286,7 +302,7 @@
       font-size: 1.1rem;
       font-weight: 700;
       color: var(--primary-dark);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .info-row {
@@ -308,6 +324,34 @@
       font-size: 1.05rem;
     }
 
+    /* Map Embed */
+    .map-card {
+      margin-top: 20px;
+    }
+
+    .map-frame-wrap {
+      width: 100%;
+      height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .map-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
     /* Schedule Table */
     .hours-table {
       width: 100%;
@@ -315,10 +359,7 @@
       font-size: 0.95rem;
     }
 
-    .hours-table tr {
-      border-bottom: 1px solid var(--border);
-    }
-
+    .hours-table tr { border-bottom: 1px solid var(--border); }
     .hours-table tr:last-child { border-bottom: none; }
 
     .hours-table th,
@@ -335,11 +376,7 @@
     }
 
     .hours-table td { color: var(--muted); }
-
-    .closed-day {
-      color: #b91c1c;
-      font-weight: 600;
-    }
+    .closed-day { color: #b91c1c; font-weight: 600; }
 
     /* FAQ */
     details {
@@ -355,7 +392,6 @@
       cursor: pointer;
       list-style: none;
     }
-
     summary::-webkit-details-marker { display: none; }
 
     details p {
@@ -376,6 +412,7 @@
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .hero-card { padding: 24px 18px; }
+      .map-frame-wrap { height: 270px; }
     }
   </style>
 </head>
@@ -384,7 +421,8 @@
     <div class="container nav">
       <a href="#" class="brand">دکتر امیرحسین عباسیان راد</a>
       <nav class="nav-links" aria-label="منوی اصلی">
-        <a href="#locations">آدرس و لوکیشن</a>
+        <a href="#locations">آدرس</a>
+        <a href="#map">نقشه و مسیریابی</a>
         <a href="#hours">ساعات کاری</a>
         <a href="#faq">سوالات متداول</a>
       </nav>
@@ -399,13 +437,14 @@
         <h1>دکتر امیرحسین عباسیان راد</h1>
         <p class="subtitle">دندانپزشک — مطب دندانپزشکی در سعادت‌آباد تهران</p>
         <p class="hero-desc">
-          وب‌سایت رسمی مطب دندانپزشکی دکتر امیرحسین عباسیان راد (عباسیان‌راد) در محدوده سعادت‌آباد، بلوار سرو شرقی تهران. برای دریافت نوبت، اطلاع از ساعات پذیرش و مسیریابی دقیق مطب از بخش‌های زیر استفاده کنید.
+          وب‌سایت رسمی مطب دندانپزشکی دکتر امیرحسین عباسیان راد (عباسیان‌راد) در سعادت‌آباد، بلوار سرو شرقی تهران. برای دریافت نوبت، اطلاع از ساعات پذیرش و مسیریابی دقیق با نشان، بلد و گوگل مپ از بخش‌های زیر استفاده کنید.
         </p>
         <div class="actions">
           <a href="tel:+982122385539" class="btn btn-primary">
             تماس: <span style="direction:ltr;">021-22385539</span>
           </a>
-          <a href="#locations" class="btn btn-outline">مشاهده آدرس و مسیریابی</a>
+          <a href="https://nshn.ir/b2_bvQcryx40Xv" target="_blank" rel="noopener noreferrer" class="btn btn-neshan">مسیریابی با نشان</a>
+          <a href="https://balad.ir/p/4Em2TtzJILDE22" target="_blank" rel="noopener noreferrer" class="btn btn-balad">مسیریابی با بلد</a>
         </div>
       </div>
     </section>
@@ -425,14 +464,15 @@
             <a href="tel:+982122385539" class="phone-ltr">021-22385539</a>
           </div>
           <div class="actions" style="margin-top: 18px;">
+            <a href="https://nshn.ir/b2_bvQcryx40Xv" target="_blank" rel="noopener noreferrer" class="btn btn-neshan">باز کردن در نشان</a>
+            <a href="https://balad.ir/p/4Em2TtzJILDE22" target="_blank" rel="noopener noreferrer" class="btn btn-balad">باز کردن در بلد</a>
             <a
-              class="btn btn-primary"
+              class="btn btn-outline"
               target="_blank"
               rel="noopener noreferrer"
               href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D9%87%D8%B1%D8%A7%D9%86%D8%8C%20%D8%B3%D8%B9%D8%A7%D8%AF%D8%AA%20%D8%A2%D8%A8%D8%A7%D8%AF%D8%8C%20%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%B3%D8%B1%D9%88%20%D8%B4%D8%B1%D9%82%DB%8C%D8%8C%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%20%D8%A8%D9%87%D8%B2%D8%A7%D8%AF%D8%8C%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%20%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85%20%D8%B9%D9%84%DB%8C%20%D8%A7%DA%A9%D8%A8%D8%B1%D8%8C%20%D9%BE%D9%84%D8%A7%DA%A9%2033">
-              مسیریابی با گوگل مپ
+              گوگل مپ
             </a>
-            <!-- Add exact Neshan and Balad pin URLs here once ready -->
             <button type="button" id="copy-addr-btn" class="btn btn-outline">کپی آدرس</button>
           </div>
         </article>
@@ -474,13 +514,41 @@
           </table>
         </article>
       </div>
+
+      <!-- Interactive Map & Navigation Section -->
+      <article class="card map-card" id="map">
+        <h3 class="loc-title">نقشه و مسیریابی مطب سعادت‌آباد</h3>
+        <p class="map-note">
+          موقعیت مطب دندانپزشکی دکتر امیرحسین عباسیان راد روی نقشه (سعادت‌آباد، بلوار سرو شرقی، خیابان بهزاد، خیابان دوازدهم علی اکبر، پلاک ۳۳). برای مسیریابی دقیق خودرو یا تاکسی، روی دکمه‌های نشان، بلد یا گوگل مپ بزنید.
+        </p>
+        <div class="map-frame-wrap">
+          <iframe
+            title="نقشه موقعیت مطب دندانپزشکی دکتر امیرحسین عباسیان راد در سعادت‌آباد تهران"
+            src="https://maps.google.com/maps?q=%D8%AA%D9%87%D8%B1%D8%A7%D9%86%D8%8C+%D8%B3%D8%B9%D8%A7%D8%AF%D8%AA+%D8%A2%D8%A8%D8%A7%D8%AF%D8%8C+%D8%A8%D9%84%D9%88%D8%A7%D8%B1+%D8%B3%D8%B1%D9%88+%D8%B4%D8%B1%D9%82%DB%8C%D8%8C+%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86+%D8%A8%D9%87%D8%B2%D8%A7%D8%AF%D8%8C+%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86+%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85+%D8%B9%D9%84%DB%8C+%D8%A7%DA%A9%D8%A8%D8%B1%D8%8C+%D9%BE%D9%84%D8%A7%DA%A9+33&hl=fa&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="actions">
+          <a href="https://nshn.ir/b2_bvQcryx40Xv" target="_blank" rel="noopener noreferrer" class="btn btn-neshan">مسیریابی مستقیم در نشان (Neshan)</a>
+          <a href="https://balad.ir/p/4Em2TtzJILDE22" target="_blank" rel="noopener noreferrer" class="btn btn-balad">مسیریابی مستقیم در بلد (Balad)</a>
+          <a
+            class="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D9%87%D8%B1%D8%A7%D9%86%D8%8C%20%D8%B3%D8%B9%D8%A7%D8%AF%D8%AA%20%D8%A2%D8%A8%D8%A7%D8%AF%D8%8C%20%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%B3%D8%B1%D9%88%20%D8%B4%D8%B1%D9%82%DB%8C%D8%8C%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%20%D8%A8%D9%87%D8%B2%D8%A7%D8%AF%D8%8C%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%20%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85%20%D8%B9%D9%84%DB%8C%20%D8%A7%DA%A9%D8%A8%D8%B1%D8%8C%20%D9%BE%D9%84%D8%A7%DA%A9%2033">
+            باز کردن در گوگل مپ
+          </a>
+        </div>
+      </article>
     </section>
 
     <section id="faq">
       <h2>سوالات متداول بیماران</h2>
       <details open>
         <summary>آدرس دقیق مطب دکتر امیرحسین عباسیان راد در سعادت‌آباد چیست؟</summary>
-        <p>مطب در تهران، سعادت آباد، بلوار سرو شرقی، خیابان بهزاد، خیابان دوازدهم (علی اکبر)، پلاک ۳۳ قرار دارد.</p>
+        <p>مطب در تهران، سعادت آباد، بلوار سرو شرقی، خیابان بهزاد، خیابان دوازدهم (علی اکبر)، پلاک ۳۳ قرار دارد. همچنین می‌توانید از دکمه‌های نشان و بلد در بالا برای مسیریابی دقیق استفاده کنید.</p>
       </details>
       <details>
         <summary>روزها و ساعات کاری مطب چگونه است؟</summary>
@@ -501,7 +569,6 @@
   </footer>
 
   <script>
-    // Copy address helper
     const copyBtn = document.getElementById('copy-addr-btn');
     copyBtn.addEventListener('click', async () => {
       const addr = document.getElementById('clinic-address').textContent.trim();
@@ -514,7 +581,6 @@
       }
     });
 
-    // Live Tehran open/closed badge
     (function updateStatus() {
       const badge = document.getElementById('status-badge');
       try {
@@ -538,9 +604,7 @@
 
         badge.textContent = isOpen ? '● مطب اکنون باز است (سعادت‌آباد)' : '● مطب اکنون بسته است (سعادت‌آباد)';
         badge.classList.add(isOpen ? 'open' : 'closed');
-      } catch {
-        // Keep static fallback text if Intl timeZone isn't supported
-      }
+      } catch {}
     })();
   </script>
 </body>
