@@ -1,20 +1,37 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# مطب دندانپزشکی دکتر امیرحسین عباسیان راد
 
-# Run and deploy your AI Studio app
+وب‌سایت رسمی مطب دندانپزشکی دکتر امیرحسین عباسیان راد — سعادت آباد، تهران.
 
-This contains everything you need to run your app locally.
+**Live site:** https://abbasian-rad-dental.github.io/
 
-View your app in AI Studio: https://ai.studio/apps/81c096be-ab8a-48a7-a5d0-8e3ca293fbb1
+## Local development
 
-## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+The site is served at `http://localhost:3000`.
 
+## Build
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run build
+```
+
+The static output is written to `dist/`.
+
+## Deployment
+
+Every push to `main` automatically builds the site and deploys it to GitHub Pages
+via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+
+Pages is configured to use **GitHub Actions** as its source, so no build output is
+committed to the repository.
+
+## Structure
+
+- `index.html`, `about.html`, `services.html`, `features.html`, `gallery.html`, `insurances.html` — site pages (Vite multi-page build)
+- `src/scripts/site.ts` — shared interactions
+- `src/styles/main.css` — Tailwind styles
+- `public/` — static assets, logos, sitemap, robots.txt
