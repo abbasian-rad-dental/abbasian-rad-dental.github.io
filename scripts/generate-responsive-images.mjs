@@ -9,15 +9,15 @@ const outDir = path.join(root, 'public', 'images');
 await fs.mkdir(outDir, { recursive: true });
 
 const images = [
-  ['clinic_hero_suite_1797058816164.jpg', 'clinic-hero'],
-  ['clinic_consultation_office_1797058815991.jpg', 'clinic-consultation'],
-  ['clinic_digital_equipment_1797058817109.jpg', 'clinic-equipment'],
-  ['clinic_waiting_lounge_1797058817155.jpg', 'clinic-waiting'],
+  { file: 'clinic-hero-operatory.jpg', name: 'clinic-hero', widths: [480, 800, 1200] },
+  { file: 'clinic-consultation-desk.jpg', name: 'clinic-consultation', widths: [480, 800, 1200] },
+  { file: 'clinic-equipment-suite.jpg', name: 'clinic-equipment', widths: [480, 800, 1200] },
+  { file: 'clinic-waiting-lounge.jpg', name: 'clinic-waiting', widths: [480, 800, 1200] },
+  { file: 'clinic-treatment-room.jpg', name: 'clinic-treatment', widths: [480, 800, 1116] },
+  { file: 'doctor-abbasian-rad.jpg', name: 'doctor-portrait', widths: [400, 640, 800] },
 ];
 
-const widths = [480, 800, 1200];
-
-for (const [file, name] of images) {
+for (const { file, name, widths } of images) {
   const input = path.join(srcDir, file);
   const meta = await sharp(input).metadata();
   for (const width of widths) {
