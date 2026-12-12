@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "@fontsource-variable/estedad";
+
+@font-face {
+  font-family: "Shabnam FD";
+  src: url("shabnam-font/dist/Farsi-Digits/Shabnam-Light-FD.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam FD";
+  src: url("shabnam-font/dist/Farsi-Digits/Shabnam-FD.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam FD";
+  src: url("shabnam-font/dist/Farsi-Digits/Shabnam-Medium-FD.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam FD";
+  src: url("shabnam-font/dist/Farsi-Digits/Shabnam-Bold-FD.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Shabnam FD", "Estedad Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Estedad Variable", "Shabnam FD", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-color: #faf9f6;
+    color: #3e3d39;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display,
+  header > div > a:first-of-type,
+  .hanging-sign-plaque {
+    font-family: var(--font-display);
+    font-feature-settings: "ss01";
+    letter-spacing: 0 !important;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 800;
+    line-height: 1.32;
+  }
+
+  h2 {
+    font-weight: 750;
+    line-height: 1.38;
+  }
+
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  /* Never apply negative letter-spacing to connected Persian script */
+  [dir="rtl"] .tracking-tight {
+    letter-spacing: 0;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #5f7161;
+    outline-offset: 2px;
+  }
+}
+
+/* Sleek Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f3ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #b7c2b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5f7161;
+}
+
+/* GPU-composited scroll progress bar */
+#scroll-progress {
+  transform-origin: right center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Compositor-only scroll reveal */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+.delay-100 { transition-delay: 80ms; }
+.delay-200 { transition-delay: 160ms; }
+.delay-300 { transition-delay: 240ms; }
+.delay-400 { transition-delay: 320ms; }
+
+/* Seamless Marquee Animations (zero-JS fallback; upgraded to sub-pixel infinite engine via JS) */
+@keyframes marquee-ltr {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-rtl {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(50%, 0, 0); }
+}
+
+.marquee-track-rtl {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  width: max-content;
+  animation: marquee-rtl 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-ltr {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  width: max-content;
+  animation: marquee-ltr 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-rtl[data-marquee-ready='true'],
+.marquee-track-ltr[data-marquee-ready='true'] {
+  animation: none;
+}
+
+/* Insurance Circle Card */
+.insurance-icon {
+  background: #ffffff;
+  border: 1px solid #e8e4de;
+  box-shadow: 0 4px 12px -2px rgba(44, 54, 57, 0.06);
+  border-radius: 50%;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 10px;
+}
+.insurance-icon:hover {
+  border-color: #5f7161;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(95, 113, 97, 0.16);
+}
+
+/* Editorial Working Hours Timetable */
+.schedule-row {
+  transition:
+    background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.schedule-row.is-today {
+  background-color: #f6f4ef;
+}
+
+@keyframes clock-colon-fade {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.clock-colon {
+  animation: clock-colon-fade 2s ease-in-out infinite;
+}
+
+/* Hanging Clinic Open/Closed Sign (Clipped flush at top bar seam + 3D air-drag physics) */
+.hanging-sign-viewport {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  /* Clip strictly at the top edge (header seam) while leaving full room for swing & shadow */
+  clip-path: inset(0 -90px -90px -90px);
+}
+
+.hanging-sign-reel {
+  will-change: transform;
+  transform: translate3d(0, -110px, 0);
+}
+
+.hanging-sign-pendulum {
+  /* Pivot right at the bottom edge of the top bar where the cord emerges */
+  transform-origin: 50% 0px;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 420px;
+}
+
+.hanging-sign-tilt {
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+.hanging-sign-plaque {
+  box-shadow:
+    var(--sign-shadow-x, 0px) 12px 22px -8px rgba(24, 30, 33, 0.34),
+    0 2.5px 0 0 rgba(16, 21, 23, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* FAQ Accordion Smooth Caret */
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tabular figures for numbers & clocks */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-track-rtl,
+  .marquee-track-ltr,
+  .clock-colon {
+    animation: none !important;
+  }
+}

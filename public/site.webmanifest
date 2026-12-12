@@ -1,0 +1,18 @@
+{
+  "name": "مطب دندانپزشکی دکتر امیرحسین عباسیان راد",
+  "short_name": "دکتر عباسیان راد",
+  "description": "مطب تخصصی دندانپزشکی دکتر امیرحسین عباسیان راد در سعادت آباد تهران با بیش از ۲۵ سال سابقه درخشان در ایمپلنت، لمینت، ارتودنسی و درمان‌های دندانپزشکی.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#5F7161",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
