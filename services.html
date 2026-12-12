@@ -17,6 +17,7 @@
     <meta name="geo.placename" content="Tehran, Saadat Abad" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/estedad-arabic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href="https://abbasian-rad-dental.github.io/services.html" />
 
     <meta property="og:type" content="website" />
@@ -46,12 +47,26 @@
         "@graph": [
           {
             "@type": "MedicalWebPage",
+            "@id": "https://abbasian-rad-dental.github.io/services.html#webpage",
+            "url": "https://abbasian-rad-dental.github.io/services.html",
             "name": "خدمات دندانپزشکی دکتر امیرحسین عباسیان راد",
             "description": "فهرست کامل خدمات درمانی، زیبایی و جراحی دندانپزشکی در مطب دکتر امیرحسین عباسیان راد سعادت آباد تهران.",
             "about": {
               "@type": "MedicalSpecialty",
               "name": "Dentistry"
-            }
+            },
+            "publisher": { "@id": "https://abbasian-rad-dental.github.io/#clinic" },
+            "mainEntity": [
+              { "@type": "MedicalProcedure", "name": "ایمپلنت دندان" },
+              { "@type": "MedicalProcedure", "name": "لمینت دندان و روکش زیرکونیوم" },
+              { "@type": "MedicalProcedure", "name": "ارتودنسی دندان" },
+              { "@type": "MedicalProcedure", "name": "درمان پوسیدگی، پر کردن و عصب‌کشی" },
+              { "@type": "MedicalProcedure", "name": "جراحی و کشیدن دندان عقل" },
+              { "@type": "MedicalProcedure", "name": "بلیچینگ، جرم‌گیری و پولیش دندان" },
+              { "@type": "MedicalProcedure", "name": "دندان مصنوعی و پروتز" },
+              { "@type": "MedicalProcedure", "name": "بستن فاصله بین دندان‌ها" },
+              { "@type": "MedicalProcedure", "name": "سیلانت پیت و فیشور" }
+            ]
           },
           {
             "@type": "BreadcrumbList",
@@ -92,7 +107,7 @@
       </div>
     </header>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-[#FAF9F6]/95 backdrop-blur-xl z-[60] flex flex-col pt-20 px-6 translate-x-full transition-transform duration-300 lg:hidden" aria-hidden="true">
+    <div id="mobile-menu" class="fixed inset-0 bg-[#FAF9F6]/95 backdrop-blur-xl z-[60] flex flex-col pt-20 px-6 translate-x-full transition-transform duration-300 lg:hidden" aria-hidden="true" inert>
       <button id="close-menu-btn" type="button" aria-label="بستن منو" class="absolute top-5 left-5 p-3 text-[#5F7161] bg-[#E8E4DE] rounded-2xl min-w-[44px] min-h-[44px] flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
@@ -130,8 +145,20 @@
           </p>
         </div>
 
+        <nav aria-label="فهرست خدمات" class="mb-10 flex flex-wrap gap-2 text-sm">
+          <a href="#implant" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">ایمپلنت</a>
+          <a href="#cosmetic" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">لمینت و روکش</a>
+          <a href="#ortho" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">ارتودنسی</a>
+          <a href="#restorative" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">ترمیمی و عصب‌کشی</a>
+          <a href="#surgery" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">جراحی دندان عقل</a>
+          <a href="#preventive" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">بلیچینگ و جرم‌گیری</a>
+          <a href="#prosthesis" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">پروتز</a>
+          <a href="#gap-closure" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">بستن فاصله</a>
+          <a href="#sealant" class="rounded-full border border-[#E8E4DE] bg-white px-4 py-2 font-bold text-[#2C3639] hover:border-[#5F7161] hover:text-[#5F7161]">سیلانت</a>
+        </nav>
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article id="implant" class="animate-on-scroll bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
+          <article class="animate-on-scroll bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
             <div class="text-xs font-bold text-[#5F7161] tabular-nums">۰۱. جراحی و کاشت</div>
             <h2 class="text-xl font-extrabold text-[#2C3639]">ایمپلنت دندان</h2>
             <p class="text-sm text-[#6D6D6D] leading-relaxed">
@@ -139,15 +166,15 @@
             </p>
           </article>
 
-          <article id="cosmetic" class="animate-on-scroll delay-100 bg-[#5F7161] text-white p-7 rounded-3xl flex flex-col gap-3">
-            <div class="text-xs font-bold text-white/75 tabular-nums">۰۲. زیبایی لبخند</div>
+          <article class="animate-on-scroll delay-100 bg-[#5F7161] text-white p-7 rounded-3xl flex flex-col gap-3">
+            <div class="text-xs font-bold text-white/95 tabular-nums">۰۲. زیبایی لبخند</div>
             <h2 class="text-xl font-extrabold">لمینت دندان و روکش زیرکونیوم</h2>
             <p class="text-sm text-white/90 leading-relaxed">
               اصلاح طرح لبخند با لمینت‌های تمام‌سرامیک و روکش‌های زیرکونیوم بسیار مقاوم و همرنگ دندان طبیعی.
             </p>
           </article>
 
-          <article id="ortho" class="animate-on-scroll delay-200 bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
+          <article class="animate-on-scroll delay-200 bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
             <div class="text-xs font-bold text-[#5F7161] tabular-nums">۰۳. نظم‌دهی دندان</div>
             <h2 class="text-xl font-extrabold text-[#2C3639]">ارتودنسی دندان</h2>
             <p class="text-sm text-[#6D6D6D] leading-relaxed">
@@ -155,7 +182,7 @@
             </p>
           </article>
 
-          <article id="restorative" class="animate-on-scroll bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
+          <article class="animate-on-scroll bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
             <div class="text-xs font-bold text-[#5F7161] tabular-nums">۰۴. ترمیمی و اندو</div>
             <h2 class="text-xl font-extrabold text-[#2C3639]">درمان پوسیدگی، پر کردن و عصب‌کشی</h2>
             <p class="text-sm text-[#6D6D6D] leading-relaxed">
@@ -163,7 +190,7 @@
             </p>
           </article>
 
-          <article id="surgery" class="animate-on-scroll delay-100 bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
+          <article class="animate-on-scroll delay-100 bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
             <div class="text-xs font-bold text-[#5F7161] tabular-nums">۰۵. جراحی دهان</div>
             <h2 class="text-xl font-extrabold text-[#2C3639]">جراحی و کشیدن دندان عقل</h2>
             <p class="text-sm text-[#6D6D6D] leading-relaxed">
@@ -171,7 +198,7 @@
             </p>
           </article>
 
-          <article id="preventive" class="animate-on-scroll delay-200 bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
+          <article class="animate-on-scroll delay-200 bg-white p-7 rounded-3xl border border-[#E8E4DE] flex flex-col gap-3">
             <div class="text-xs font-bold text-[#5F7161] tabular-nums">۰۶. سفید کردن و سلامت لثه</div>
             <h2 class="text-xl font-extrabold text-[#2C3639]">بلیچینگ، جرم‌گیری و پولیش دندان</h2>
             <p class="text-sm text-[#6D6D6D] leading-relaxed">
@@ -204,6 +231,118 @@
           </article>
         </div>
 
+        <section aria-labelledby="details-title" class="mt-16">
+          <div class="max-w-3xl mb-8">
+            <h2 id="details-title" class="text-2xl md:text-3xl font-extrabold text-[#2C3639] mb-3">
+              جزئیات خدمات دندانپزشکی در سعادت آباد
+            </h2>
+            <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+              در ادامه هر خدمت به‌صورت جداگانه توضیح داده شده است تا پیش از مراجعه با مراحل درمان، کاربرد و نکات مهم آن آشنا شوید. برای انتخاب روش مناسب، معاینه حضوری و مشاوره با
+              <a href="about.html" class="font-bold text-[#5F7161] hover:underline">دکتر امیرحسین عباسیان راد</a>
+              ضروری است.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <article id="implant" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">ایمپلنت دندان در سعادت آباد</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                ایمپلنت دندان جایگزینی برای ریشه دندان از دست رفته است. در این روش یک پایه تیتانیومی داخل استخوان فک قرار می‌گیرد و پس از ترمیم و جوش خوردن با استخوان، تاج دندان روی آن نصب می‌شود. چون ایمپلنت به دندان‌های مجاور تکیه نمی‌کند، معمولاً گزینه محافظه‌کارانه‌تری نسبت به پل دندانی است و حس جویدن طبیعی‌تری ایجاد می‌کند.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                امکان انجام ایمپلنت با معاینه، بررسی تصاویر رادیوگرافی و ارزیابی کیفیت استخوان و لثه مشخص می‌شود. مراحل درمان شامل مشاوره و برنامه‌ریزی، جراحی کاشت، دوره ترمیم و ساخت تاج نهایی است و زمان‌بندی آن برای هر بیمار متفاوت است. رعایت بهداشت دهان و مراجعه‌های پیگیری نقش مهمی در دوام نتیجه دارند.
+              </p>
+            </article>
+
+            <article id="cosmetic" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">لمینت دندان و روکش زیرکونیوم</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                لمینت‌های سرامیکی لایه‌های نازکی هستند که روی سطح بیرونی دندان‌های جلویی چسبانده می‌شوند تا رنگ، فرم، اندازه و فواصل دندان‌ها اصلاح شود. روکش زیرکونیوم نیز برای دندان‌هایی استفاده می‌شود که تخریب بیشتری دارند یا پس از درمان ریشه نیاز به محافظت کامل دارند.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                انتخاب بین لمینت، کامپوزیت ونیر و روکش به میزان سالم بودن دندان، موقعیت آن و هدف درمان بستگی دارد. در جلسه مشاوره، وضعیت دندان‌ها و لثه بررسی می‌شود و گزینه مناسب با توجه به انتظارات بیمار توضیح داده می‌شود.
+              </p>
+            </article>
+
+            <article id="ortho" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">ارتودنسی دندان</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                ارتودنسی برای اصلاح نامرتبی دندان‌ها، فاصله‌ها و ناهنجاری‌های فکی انجام می‌شود. هدف تنها زیبایی نیست؛ تراز شدن دندان‌ها می‌تواند به بهداشت بهتر، جویدن مؤثرتر و کاهش فشار روی مفصل فک کمک کند.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                پس از معاینه و تهیه رادیوگرافی، نوع درمان و مدت تقریبی آن مشخص می‌شود. درمان ممکن است با براکت‌های ثابت یا پلاک‌های متحرک انجام شود و پس از پایان، استفاده از نگهدارنده برای حفظ نتیجه ضروری است.
+              </p>
+            </article>
+
+            <article id="restorative" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">درمان پوسیدگی، پر کردن و عصب‌کشی</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                پوسیدگی دندان در مراحل اولیه اغلب بدون درد است و در معاینه دوره‌ای شناسایی می‌شود. درمان زودهنگام با پر کردن کامپوزیت همرنگ دندان انجام می‌شود و مانع از گسترش تخریب به عصب می‌گردد.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                وقتی پوسیدگی به عصب برسد، درمان ریشه یا عصب‌کشی لازم است. این درمان با بیحسی موضعی انجام می‌شود و طی آن بافت عفونی خارج و کانال‌ها تمیز و پر می‌شوند. در صورت نیاز، دندان پس از درمان ریشه با روکش محافظت می‌شود.
+              </p>
+            </article>
+
+            <article id="surgery" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">جراحی و کشیدن دندان عقل</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                دندان عقل ممکن است نهفته، نیمه‌نهفته یا در وضعیت نامناسب رشد کند و باعث درد، عفونت یا آسیب به دندان مجاور شود. تصمیم‌گیری درباره کشیدن یا جراحی با معاینه بالینی و تصویربرداری انجام می‌شود.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                جراحی دندان عقل در محیط استریل و با بیحسی انجام می‌شود. رعایت توصیه‌های پس از جراحی مانند پرهیز از سیگار، غذای گرم و فعالیت شدید در روزهای اول، به بهبود سریع‌تر کمک می‌کند.
+              </p>
+            </article>
+
+            <article id="preventive" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">بلیچینگ، جرم‌گیری و پولیش دندان</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                جرم‌گیری، رسوبات سخت و پلاک‌های چسبیده به دندان و زیر لثه را پاک می‌کند و برای سلامت لثه اهمیت دارد. پولیش نیز سطح دندان را صاف می‌کند تا تجمع رنگدانه‌ها کمتر شود.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                بلیچینگ برای روشن‌تر کردن رنگ دندان‌ها انجام می‌شود و نباید جایگزین درمان پوسیدگی یا بیماری لثه باشد. حساسیت موقت پس از بلیچینگ شایع است و معمولاً چند روز ادامه دارد.
+              </p>
+            </article>
+
+            <article id="prosthesis" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">دندان مصنوعی و پروتزهای دندانی</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                پروتزهای دندانی برای جایگزینی دندان‌های از دست رفته استفاده می‌شوند. پروتز ثابت (پل) روی دندان‌های مجاور قرار می‌گیرد و پروتز متحرک برای جایگزینی چند دندان یا کل قوس فک ساخته می‌شود.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                انتخاب نوع پروتز به تعداد دندان‌های از دست رفته، وضعیت استخوان و لثه و انتظارات بیمار بستگی دارد. قالب‌گیری دقیق و تنظیم پروتز، نقش مهمی در راحتی و عملکرد آن دارد.
+              </p>
+            </article>
+
+            <article id="gap-closure" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">بستن فاصله بین دندان‌ها</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                فاصله بین دندان‌های جلویی (دیاستم) می‌تواند به دلایل ژنتیکی، عادت‌ها یا مشکلات لثه ایجاد شود. بسته شدن این فاصله با کامپوزیت، لمینت یا ارتودنسی امکان‌پذیر است و انتخاب روش به اندازه فاصله و سلامت دندان‌ها بستگی دارد.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                در برخی موارد، علت اصلی فاصله باید ابتدا درمان شود تا نتیجه پایدار بماند. معاینه دقیق مشخص می‌کند کدام روش کمترین آسیب و بهترین نتیجه را برای بیمار دارد.
+              </p>
+            </article>
+
+            <article id="sealant" class="scroll-mt-28 bg-white border border-[#E8E4DE] rounded-3xl p-7 md:p-9">
+              <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639] mb-3">سیلانت پیت و فیشور</h2>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed mb-4">
+                شیارهای عمیق دندان‌های آسیایی محل تجمع غذا و باکتری هستند و تمیز کردن آن‌ها با مسواک دشوار است. سیلانت یک لایه محافظ رزینی است که روی این شیارها قرار می‌گیرد و احتمال پوسیدگی را کاهش می‌دهد.
+              </p>
+              <p class="text-sm md:text-base text-[#5C5B57] leading-relaxed">
+                این درمان به‌ویژه برای کودکان و نوجوانان در سال‌های رشد دندان‌های دائمی توصیه می‌شود، اما برای بزرگسالان با شیارهای عمیق نیز قابل انجام است. معاینه دوره‌ای برای بررسی سلامت سیلانت ضروری است.
+              </p>
+            </article>
+          </div>
+
+          <p class="mt-8 text-sm text-[#5C5B57] leading-relaxed">
+            برای اطلاع از پوشش بیمه‌های درمانی و تکمیلی، صفحه
+            <a href="insurances.html" class="font-bold text-[#5F7161] hover:underline">بیمه‌های طرف قرارداد</a>
+            را ببینید. شماره تماس مطب برای هماهنگی نوبت:
+            <a href="tel:02122385539" dir="ltr" class="font-bold text-[#5F7161] hover:underline tabular-nums">۰۲۱-۲۲۳۸۵۵۳۹</a>
+          </p>
+        </section>
+
         <section class="mt-14 bg-white border border-[#E8E4DE] rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="space-y-1 text-center md:text-right">
             <h2 class="text-xl md:text-2xl font-extrabold text-[#2C3639]">نیاز به مشاوره قبل از درمان دارید؟</h2>
@@ -221,13 +360,13 @@
       <div class="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-6 space-y-4">
           <a href="/" class="text-xl md:text-2xl font-extrabold tracking-tight text-white">مطب دندانپزشکی دکتر امیرحسین عباسیان راد</a>
-          <address class="not-italic text-white/85 text-sm space-y-2 leading-relaxed">
+          <address class="not-italic text-white/95 text-sm space-y-2 leading-relaxed">
             <p><strong class="text-white">آدرس:</strong> تهران، سعادت آباد، خیابان ۱۲، شهید علی اکبر، پلاک ۳۳، طبقه همکف، واحد ۴</p>
             <p><strong class="text-white">تلفن تماس:</strong> <a href="tel:02122385539" class="hover:underline font-bold text-white tabular-nums mr-1" dir="ltr">۰۲۱-۲۲۳۸۵۵۳۹</a></p>
             <p><strong class="text-white">ساعات کاری:</strong> یکشنبه و سه‌شنبه (۱۰ تا ۱۴ و ۱۶ تا ۱۹) · پنجشنبه (۱۰ تا ۱۴)</p>
           </address>
         </div>
-        <nav aria-label="لینک‌های فوتر" class="md:col-span-3 flex flex-col gap-2 text-sm text-white/85">
+        <nav aria-label="لینک‌های فوتر" class="md:col-span-3 flex flex-col gap-2 text-sm text-white/95">
           <span class="font-bold text-white mb-1">دسترسی سریع</span>
           <a href="/" class="hover:text-white">صفحه اصلی</a>
           <a href="about.html" class="hover:text-white">درباره پزشک</a>
@@ -236,8 +375,8 @@
           <a href="insurances.html" class="hover:text-white">بیمه‌های طرف قرارداد</a>
         </nav>
         <div class="md:col-span-3 md:text-left space-y-3">
-          <div class="text-xs text-white/85 font-semibold">نظام پزشکی ۷۲۴۲۱ · سعادت آباد تهران</div>
-          <div class="text-xs text-white/65">تمامی حقوق محفوظ است © ۱۴۰۵ مطب دکتر امیرحسین عباسیان راد</div>
+          <div class="text-xs text-white/95 font-semibold">نظام پزشکی ۷۲۴۲۱ · سعادت آباد تهران</div>
+          <div class="text-xs text-white/95">تمامی حقوق محفوظ است © ۱۴۰۵ مطب دکتر امیرحسین عباسیان راد</div>
         </div>
       </div>
     </footer>

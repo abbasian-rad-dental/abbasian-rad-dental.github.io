@@ -17,6 +17,7 @@
     <meta name="geo.placename" content="Tehran, Saadat Abad" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/estedad-arabic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href="https://abbasian-rad-dental.github.io/about.html" />
 
     <meta property="og:type" content="profile" />
@@ -46,8 +47,12 @@
         "@graph": [
           {
             "@type": "AboutPage",
+            "@id": "https://abbasian-rad-dental.github.io/about.html#webpage",
+            "url": "https://abbasian-rad-dental.github.io/about.html",
             "name": "درباره دکتر امیرحسین عباسیان راد",
-            "description": "معرفی دکتر امیرحسین عباسیان راد، دکترای حرفه‌ای دندانپزشکی با شماره نظام پزشکی ۷۲۴۲۱ و بیش از ۲۵ سال سابقه در سعادت آباد تهران."
+            "description": "معرفی دکتر امیرحسین عباسیان راد، دکترای حرفه‌ای دندانپزشکی با شماره نظام پزشکی ۷۲۴۲۱ و بیش از ۲۵ سال سابقه در سعادت آباد تهران.",
+            "publisher": { "@id": "https://abbasian-rad-dental.github.io/#clinic" },
+            "mainEntity": { "@id": "https://abbasian-rad-dental.github.io/#physician" }
           },
           {
             "@type": "Physician",
@@ -107,7 +112,7 @@
       </div>
     </header>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-[#FAF9F6]/95 backdrop-blur-xl z-[60] flex flex-col pt-20 px-6 translate-x-full transition-transform duration-300 lg:hidden" aria-hidden="true">
+    <div id="mobile-menu" class="fixed inset-0 bg-[#FAF9F6]/95 backdrop-blur-xl z-[60] flex flex-col pt-20 px-6 translate-x-full transition-transform duration-300 lg:hidden" aria-hidden="true" inert>
       <button id="close-menu-btn" type="button" aria-label="بستن منو" class="absolute top-5 left-5 p-3 text-[#5F7161] bg-[#E8E4DE] rounded-2xl min-w-[44px] min-h-[44px] flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
@@ -137,16 +142,23 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-10 lg:gap-16">
           <div class="lg:col-span-6 animate-on-scroll">
-            <div class="h-full min-h-[340px] md:min-h-[480px] rounded-[28px] overflow-hidden border border-[#E8E4DE] bg-[#EAE6DF]">
-              <img
-                src="/src/assets/images/clinic_consultation_office_1797058815991.jpg"
-                alt="مطب دکتر امیرحسین عباسیان راد در سعادت آباد تهران"
-                width="1200"
-                height="900"
-                fetchpriority="high"
-                decoding="async"
-                class="w-full h-full object-cover"
-              />
+            <div class="h-[340px] md:h-[480px] rounded-[28px] overflow-hidden border border-[#E8E4DE] bg-[#EAE6DF]">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="/images/clinic-consultation-480.webp 480w, /images/clinic-consultation-800.webp 800w, /images/clinic-consultation-1200.webp 1200w"
+                  sizes="(min-width: 1024px) 46vw, calc(100vw - 32px)"
+                />
+                <img
+                  src="/src/assets/images/clinic_consultation_office_1797058815991.jpg"
+                  alt="مطب دکتر امیرحسین عباسیان راد در سعادت آباد تهران"
+                  width="1200"
+                  height="900"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                />
+              </picture>
             </div>
           </div>
 
@@ -217,13 +229,13 @@
       <div class="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-6 space-y-4">
           <a href="/" class="text-xl md:text-2xl font-extrabold tracking-tight text-white">مطب دندانپزشکی دکتر امیرحسین عباسیان راد</a>
-          <address class="not-italic text-white/85 text-sm space-y-2 leading-relaxed">
+          <address class="not-italic text-white/95 text-sm space-y-2 leading-relaxed">
             <p><strong class="text-white">آدرس:</strong> تهران، سعادت آباد، خیابان ۱۲، شهید علی اکبر، پلاک ۳۳، طبقه همکف، واحد ۴</p>
             <p><strong class="text-white">تلفن تماس:</strong> <a href="tel:02122385539" class="hover:underline font-bold text-white tabular-nums mr-1" dir="ltr">۰۲۱-۲۲۳۸۵۵۳۹</a></p>
             <p><strong class="text-white">ساعات کاری:</strong> یکشنبه و سه‌شنبه (۱۰ تا ۱۴ و ۱۶ تا ۱۹) · پنجشنبه (۱۰ تا ۱۴)</p>
           </address>
         </div>
-        <nav aria-label="لینک‌های فوتر" class="md:col-span-3 flex flex-col gap-2 text-sm text-white/85">
+        <nav aria-label="لینک‌های فوتر" class="md:col-span-3 flex flex-col gap-2 text-sm text-white/95">
           <span class="font-bold text-white mb-1">دسترسی سریع</span>
           <a href="/" class="hover:text-white">صفحه اصلی</a>
           <a href="services.html" class="hover:text-white">خدمات تخصصی</a>
@@ -232,8 +244,8 @@
           <a href="insurances.html" class="hover:text-white">بیمه‌های طرف قرارداد</a>
         </nav>
         <div class="md:col-span-3 md:text-left space-y-3">
-          <div class="text-xs text-white/85 font-semibold">نظام پزشکی ۷۲۴۲۱ · سعادت آباد تهران</div>
-          <div class="text-xs text-white/65">تمامی حقوق محفوظ است © ۱۴۰۵ مطب دکتر امیرحسین عباسیان راد</div>
+          <div class="text-xs text-white/95 font-semibold">نظام پزشکی ۷۲۴۲۱ · سعادت آباد تهران</div>
+          <div class="text-xs text-white/95">تمامی حقوق محفوظ است © ۱۴۰۵ مطب دکتر امیرحسین عباسیان راد</div>
         </div>
       </div>
     </footer>

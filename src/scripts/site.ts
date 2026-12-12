@@ -221,7 +221,7 @@ function renderScheduleBoard(container: HTMLElement, status: LiveStatus): void {
     const rowsHtml = CLINIC_SCHEDULE.map((day, idx) => {
       const isClosedDay = day.shifts.length === 0;
       const shiftsMarkup = isClosedDay
-        ? `<span class="text-sm font-normal text-[#A8A39B]">تعطیل</span>`
+        ? `<span class="text-sm font-normal text-[#6D6A63]">تعطیل</span>`
         : day.shifts
             .map((s, sIdx) => {
               const startStr = `<bdi dir="ltr">${toPersianDigits(pad2(s.startH))}:۰۰</bdi>`;
@@ -233,7 +233,7 @@ function renderScheduleBoard(container: HTMLElement, status: LiveStatus): void {
       return `
         <div
           data-schedule-day="${idx}"
-          class="schedule-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 px-5 sm:px-7 py-3.5 border-b border-[#F0EDE6] ${isClosedDay ? 'text-[#9A958D]' : 'text-[#2C3639] hover:bg-[#FAF9F6]'}"
+          class="schedule-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 px-5 sm:px-7 py-3.5 border-b border-[#F0EDE6] ${isClosedDay ? 'text-[#6D6A63]' : 'text-[#2C3639] hover:bg-[#FAF9F6]'}"
         >
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-sm sm:text-[15px] ${isClosedDay ? 'font-medium' : 'font-bold'} whitespace-nowrap">${day.faName}</span>
@@ -252,7 +252,7 @@ function renderScheduleBoard(container: HTMLElement, status: LiveStatus): void {
           <!-- Editorial Live Status Header -->
           <div class="px-5 sm:px-7 pt-6 pb-5 relative">
             <div class="flex items-center justify-between gap-3 mb-2.5">
-              <div class="flex items-center gap-2 text-xs font-medium text-[#7A7872]">
+              <div class="flex items-center gap-2 text-xs font-medium text-[#6B6A65]">
                 <span>ساعت تهران</span>
                 <span aria-hidden="true">·</span>
                 <span data-tehran-clock class="font-bold text-[#2C3639] tabular-nums" dir="ltr"></span>
@@ -328,7 +328,7 @@ function renderScheduleBoard(container: HTMLElement, status: LiveStatus): void {
     const parts = status.tehranClock.split(':');
     clockEl.innerHTML =
       parts.length === 3
-        ? `${parts[0]}<span class="clock-colon">:</span>${parts[1]}<span class="text-[#9A958D] font-medium">:${parts[2]}</span>`
+        ? `${parts[0]}<span class="clock-colon">:</span>${parts[1]}<span class="text-[#6D6A63] font-medium">:${parts[2]}</span>`
         : status.tehranClock;
   }
 
@@ -406,19 +406,13 @@ function initHangingSign(): void {
   const plaque = viewport?.querySelector<HTMLElement>('[data-sign-plaque]');
   if (!viewport || !reel || !pendulum || !tiltEl || !plaque) return;
 
-  const header = document.querySelector<HTMLElement>('header');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SCROLL_RANGE = 170;
 
-  let retractDist = -105;
-  const syncGeometry = () => {
-    const headerBottom = header ? Math.round(header.getBoundingClientRect().bottom) : 68;
-    viewport.style.top = `${Math.max(52, headerBottom - 1)}px`;
-    const signHeight = reel.offsetHeight || 84;
-    retractDist = -(signHeight + 18);
-  };
-
-  syncGeometry();
+  // The sign hangs from a fixed seam; CSS sets its top (72px mobile / 68px desktop).
+  // A constant retract distance (reel is 74–78px tall + 18px clearance) avoids
+  // any layout reads on startup, which otherwise force a full-page reflow.
+  const retractDist = -104;
 
   // Reduced-motion fallback
   if (reducedMotion) {
@@ -429,34 +423,25 @@ function initHangingSign(): void {
     };
     syncReduced();
     window.addEventListener('scroll', syncReduced, { passive: true });
-    window.addEventListener(
-      'resize',
-      () => {
-        syncGeometry();
-        syncReduced();
-      },
-      { passive: true },
-    );
     return;
   }
 
   const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
   const getScrollProgress = () =>
-    clamp((window.scrollY || document.documentElement.scrollTop) / SCROLL_RANGE, 0, 1);
+    clamp((window.scrollY || 0) / SCROLL_RANGE, 0, 1);
 
-  // Coupled physical state:
-  // y / vy       -> vertical cord reel position & velocity (px, px/s)
-  // theta / omega -> Z-axis pendulum angle & angular velocity around top-bar seam (deg, deg/s)
-  // pitch / vPitch -> X-axis 3D air-drag tilt of the flat plaque as it drops/lifts (deg, deg/s)
+  // Start from the top; the scroll listener keeps this exact from then on.
+  // Never read window.scrollY during startup: layout is still settling and the
+  // read would force a full-document reflow (~100 ms on throttled mobile).
   let y = retractDist;
   let vy = 0;
-  let yTarget = getScrollProgress() * retractDist;
+  let yTarget = 0;
   let theta = 0;
   let omega = 0;
   let pitch = 0;
   let vPitch = 0;
-  let lastScrollY = window.scrollY || 0;
-  let wasHidden = getScrollProgress() >= 0.88;
+  let lastScrollY = 0;
+  let wasHidden = false;
   let rafId: number | null = null;
   let lastFrameTime = 0;
 
@@ -532,23 +517,23 @@ function initHangingSign(): void {
 
   // Initial drop from behind the top bar on page load / reload
   applyTransforms();
-  if (!wasHidden) {
-    window.setTimeout(() => {
-      syncGeometry();
-      yTarget = getScrollProgress() * retractDist;
-      vy = 210;
-      omega = 155;
-      vPitch = -55;
-      wake();
-    }, 90);
-  }
+  window.setTimeout(() => {
+    const progress = clamp(lastScrollY / SCROLL_RANGE, 0, 1);
+    wasHidden = progress >= 0.88;
+    yTarget = progress * retractDist;
+    if (wasHidden) return;
+    vy = 210;
+    omega = 155;
+    vPitch = -55;
+    wake();
+  }, 90);
 
   // Real-time scroll reactivity: reels up smoothly into the top bar as you scroll down,
   // reacts to scroll velocity with natural sway, and drops + wiggles cleanly returning to top
   window.addEventListener(
     'scroll',
     () => {
-      const currentY = window.scrollY || document.documentElement.scrollTop;
+      const currentY = window.scrollY || 0;
       const dy = currentY - lastScrollY;
       lastScrollY = currentY;
 
@@ -587,8 +572,7 @@ function initHangingSign(): void {
   window.addEventListener(
     'resize',
     () => {
-      syncGeometry();
-      yTarget = getScrollProgress() * retractDist;
+      yTarget = clamp(lastScrollY / SCROLL_RANGE, 0, 1) * retractDist;
       wake();
     },
     { passive: true },
@@ -626,7 +610,7 @@ function initSeamlessMarquees(): void {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  tracks.forEach((track) => {
+  const setupTrack = (track: HTMLElement): void => {
     const container = track.parentElement;
     const originalGroup = track.querySelector<HTMLElement>('[data-marquee-group]');
     if (!container || !originalGroup) return;
@@ -759,7 +743,11 @@ function initSeamlessMarquees(): void {
     // Re-sync after web fonts settle so Persian text label widths are exact
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        syncCopies();
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => syncCopies(), { timeout: 1200 });
+        } else {
+          window.setTimeout(syncCopies, 120);
+        }
       });
     }
 
@@ -793,6 +781,30 @@ function initSeamlessMarquees(): void {
     }
 
     startLoop();
+  };
+
+  // Build each strip's clone set only when it approaches the viewport.
+  // The static first set stays visible in the meantime, keeping first paint cheap.
+  tracks.forEach((track) => {
+    if (!('IntersectionObserver' in window)) {
+      setupTrack(track);
+      return;
+    }
+
+    track.style.animation = 'none';
+    const trackObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        trackObserver.disconnect();
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => setupTrack(track), { timeout: 900 });
+        } else {
+          window.setTimeout(() => setupTrack(track), 120);
+        }
+      },
+      { rootMargin: '320px 0px' },
+    );
+    trackObserver.observe(track);
   });
 }
 
@@ -821,10 +833,39 @@ function syncCanonicalAndOgUrl(): void {
   if (twitterImg) twitterImg.content = ogImageUrl;
 }
 
+function initMapFacade(): void {
+  const facade = document.querySelector<HTMLElement>('[data-map-facade]');
+  const loadBtn = facade?.querySelector<HTMLButtonElement>('[data-map-load]');
+  if (!facade || !loadBtn) return;
+
+  loadBtn.addEventListener(
+    'click',
+    () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://balad.ir/embed?p=4Em2TtzJILDE22';
+      iframe.title = 'مشاهده مطب دندانپزشکی دکتر امیرحسین عباسیان راد روی نقشه بلد';
+      iframe.className = 'w-full h-full min-h-[360px] md:min-h-[480px]';
+      iframe.style.border = '0';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      facade.replaceChildren(iframe);
+    },
+    { once: true },
+  );
+}
+
 function initSite(): void {
   syncCanonicalAndOgUrl();
+
+  // Start the hanging sign first so its intro drop is scheduled before the
+  // heavier widget setup below.
+  if (document.querySelector('[data-hanging-sign]')) {
+    initHangingSign();
+  }
+
   initInsuranceLogoFallbacks();
   initSeamlessMarquees();
+  initMapFacade();
 
   // Accessible Mobile Menu
   const menuBtn = document.getElementById('mobile-menu-btn');
@@ -837,12 +878,14 @@ function initSite(): void {
     if (show) {
       mobileMenu.classList.remove('translate-x-full');
       mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileMenu.removeAttribute('inert');
       menuBtn?.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
       closeBtn?.focus();
     } else {
       mobileMenu.classList.add('translate-x-full');
       mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenu.setAttribute('inert', '');
       menuBtn?.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
@@ -890,7 +933,7 @@ function initSite(): void {
   if (scrollProgress) {
     let ticking = false;
     const updateProgress = () => {
-      const scrollPx = window.scrollY || document.documentElement.scrollTop;
+      const scrollPx = window.scrollY || 0;
       const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollPx / maxScroll)) : 0;
       scrollProgress.style.transform = `scaleX(${ratio})`;
@@ -906,7 +949,8 @@ function initSite(): void {
       },
       { passive: true },
     );
-    updateProgress();
+    // Set the starting state without reading scrollHeight (which forces a full-document layout).
+    scrollProgress.style.transform = 'scaleX(0)';
   }
 
   // Live Working Hours, Hanging Door Sign & Clinic Status Engine
@@ -915,17 +959,38 @@ function initSite(): void {
   const hasLiveWidgets = scheduleBoards.length > 0 || hangingSigns.length > 0;
 
   if (hasLiveWidgets) {
+    const activeBoards = new Set<HTMLElement>();
     const tick = () => {
       const status = computeLiveStatus();
-      scheduleBoards.forEach((board) => renderScheduleBoard(board, status));
-      updateHangingSign(status);
+      activeBoards.forEach((board) => renderScheduleBoard(board, status));
+      if (hangingSigns.length > 0) updateHangingSign(status);
     };
-    tick();
-    window.setInterval(tick, 1000);
-  }
 
-  if (hangingSigns.length > 0) {
-    initHangingSign();
+    const activateBoard = (board: HTMLElement) => {
+      if (activeBoards.has(board)) return;
+      activeBoards.add(board);
+      renderScheduleBoard(board, computeLiveStatus());
+    };
+
+    // The sign is visible immediately; timetable boards render when approached.
+    if (hangingSigns.length > 0) tick();
+    window.setInterval(tick, 1000);
+
+    if (!('IntersectionObserver' in window)) {
+      scheduleBoards.forEach(activateBoard);
+    } else {
+      const boardObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            boardObserver.unobserve(entry.target);
+            activateBoard(entry.target as HTMLElement);
+          });
+        },
+        { rootMargin: '400px 0px' },
+      );
+      scheduleBoards.forEach((board) => boardObserver.observe(board));
+    }
   }
 }
 
