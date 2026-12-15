@@ -833,27 +833,6 @@ function syncCanonicalAndOgUrl(): void {
   if (twitterImg) twitterImg.content = ogImageUrl;
 }
 
-function initMapFacade(): void {
-  const facade = document.querySelector<HTMLElement>('[data-map-facade]');
-  const loadBtn = facade?.querySelector<HTMLButtonElement>('[data-map-load]');
-  if (!facade || !loadBtn) return;
-
-  loadBtn.addEventListener(
-    'click',
-    () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = 'https://balad.ir/embed?p=4Em2TtzJILDE22';
-      iframe.title = 'مشاهده مطب دندانپزشکی دکتر امیرحسین عباسیان راد روی نقشه بلد';
-      iframe.className = 'w-full h-full min-h-[360px] md:min-h-[480px]';
-      iframe.style.border = '0';
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      facade.replaceChildren(iframe);
-    },
-    { once: true },
-  );
-}
-
 function initSite(): void {
   syncCanonicalAndOgUrl();
 
@@ -865,7 +844,6 @@ function initSite(): void {
 
   initInsuranceLogoFallbacks();
   initSeamlessMarquees();
-  initMapFacade();
 
   // Accessible Mobile Menu
   const menuBtn = document.getElementById('mobile-menu-btn');

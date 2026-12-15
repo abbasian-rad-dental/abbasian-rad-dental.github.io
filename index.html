@@ -585,17 +585,18 @@
             <picture>
               <source
                 type="image/webp"
-                srcset="/images/clinic-hero-480.webp 480w, /images/clinic-hero-800.webp 800w, /images/clinic-hero-1200.webp 1200w"
+                srcset="/images/doctor-clinic-hero-400.webp 400w, /images/doctor-clinic-hero-640.webp 640w, /images/doctor-clinic-hero-960.webp 960w"
                 sizes="(min-width: 1024px) 46vw, calc(100vw - 32px)"
               />
               <img
-                src="/src/assets/images/clinic-hero-operatory.jpg"
-                alt="محیط مدرن و آرام مطب دندانپزشکی دکتر امیرحسین عباسیان راد در سعادت آباد تهران"
-                width="4032"
-                height="3024"
+                src="/src/assets/images/doctor-clinic-hero.jpg"
+                alt="دکتر امیرحسین عباسیان راد در مطب دندانپزشکی خود در سعادت آباد تهران"
+                width="960"
+                height="1280"
                 fetchpriority="high"
                 decoding="async"
                 class="w-full h-full object-cover"
+                style="object-position: 50% 25%"
               />
             </picture>
             <div
@@ -841,39 +842,15 @@
               </div>
             </div>
 
-            <!-- Balad Map (click-to-load facade keeps 300KB+ of third-party JS off initial load) -->
-            <div
-              class="lg:col-span-7 min-h-[360px] md:min-h-[480px] rounded-3xl overflow-hidden border border-[#E6E2DA] bg-[#EAE6DF] relative animate-on-scroll delay-100"
-              data-map-facade
-            >
-              <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-[#5F7161]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </div>
-                <h3 class="text-lg font-extrabold text-[#2C3639]">مطب روی نقشه بلد</h3>
-                <p class="text-sm text-[#5C5B57] max-w-xs leading-relaxed">
-                  برای مشاهده نقشه تعاملی و مسیریابی، نقشه را بارگذاری کنید.
-                </p>
-                <button
-                  type="button"
-                  data-map-load
-                  class="inline-flex items-center justify-center bg-[#5F7161] hover:bg-[#4E5D50] text-white px-6 py-3 rounded-xl font-bold text-sm transition-colors min-h-[48px]"
-                >
-                  نمایش نقشه تعاملی
-                </button>
-                <a
-                  href="https://balad.ir/p/4Em2TtzJILDE22"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-sm font-bold text-[#5F7161] hover:underline"
-                >
-                  باز کردن مسیر در بلد
-                </a>
-              </div>
-            </div>
+            <!-- Balad Map embedded directly (no click required) -->
+            <iframe
+              class="lg:col-span-7 w-full h-full min-h-[360px] md:min-h-[480px] rounded-3xl border border-[#E6E2DA] bg-[#EAE6DF]"
+              src="https://balad.ir/embed?p=4Em2TtzJILDE22"
+              title="مشاهده مطب دندانپزشکی دکتر امیرحسین عباسیان راد روی نقشه بلد"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
       </section>
@@ -891,58 +868,139 @@
           <div class="absolute inset-y-0 left-0 w-12 md:w-28 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
           <div class="absolute inset-y-0 right-0 w-12 md:w-28 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
-          <div class="marquee-track-ltr flex items-center" data-seamless-marquee data-marquee-speed="46">
-            <div class="flex gap-8 md:gap-14 pr-8 md:pr-14 items-center shrink-0" data-marquee-group>
-              <div class="flex flex-col items-center gap-2 shrink-0" title="بیمه پارسیان">
-                <div class="insurance-icon"><img src="/logos/parsian.png" data-insurance-name="بیمه پارسیان" alt="لوگوی بیمه پارسیان" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه پارسیان</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0" title="بیمه کوثر">
-                <div class="insurance-icon"><img src="/logos/kosar.png" data-insurance-name="بیمه کوثر" alt="لوگوی بیمه کوثر" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه کوثر</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0" title="بیمه ملت">
-                <div class="insurance-icon"><img src="/logos/mellat.png" data-insurance-name="بیمه ملت" alt="لوگوی بیمه ملت" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه ملت</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0" title="بیمه کارآفرین">
-                <div class="insurance-icon"><img src="/logos/karafarin.png" data-insurance-name="بیمه کارآفرین" alt="لوگوی بیمه کارآفرین" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه کارآفرین</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0" title="بیمه نوین">
-                <div class="insurance-icon"><img src="/logos/novin.png" data-insurance-name="بیمه نوین" alt="لوگوی بیمه نوین" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه نوین</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0" title="بیمه معلم">
-                <div class="insurance-icon"><img src="/logos/moallem.png" data-insurance-name="بیمه معلم" alt="لوگوی بیمه معلم" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه معلم</span>
-              </div>
+          <div class="marquee-track-ltr flex" data-seamless-marquee data-marquee-speed="34">
+            <!-- Set 1 -->
+            <div class="flex gap-6 pr-6 shrink-0" dir="rtl" data-marquee-group>
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4" aria-label="امتیاز ۵ از ۵">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «من همیشه از دندانپزشکی می‌ترسیدم اما محیط آرام و برخورد فوق‌العاده دکتر عباسیان راد باعث شد کاملاً استرسم را فراموش کنم. کار لمینت من بی‌نظیر و بسیار طبیعی انجام شد.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#5F7161] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">م ع</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#2C3639]">مریم علیپور</h3>
+                    <p class="text-xs text-[#6D6D6D]">درمان لمینت و زیبایی</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4" aria-label="امتیاز ۵ از ۵">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «عصب‌کشی و روکش زیرکونیوم دندانم را اینجا انجام دادم. بدون هیچ دردی کارم انجام شد و از دقت، حوصله و کیفیت متریال پزشک بسیار راضی هستم.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#2C3639] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">ع ن</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#2C3639]">علی ناصری</h3>
+                    <p class="text-xs text-[#6D6D6D]">درمان ریشه و روکش</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4" aria-label="امتیاز ۵ از ۵">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «ایمپلنت دندان برای پدرم انجام شد. برخورد محترمانه، تمیزی مطب و پیگیری‌های طول درمان واقعاً جای تشکر دارد. بهترین تجربه دندانپزشکی در سعادت آباد بود.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#5F7161] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">س ر</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#2C3639]">سارا رضایی</h3>
+                    <p class="text-xs text-[#6D6D6D]">درمان ایمپلنت دندان</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4" aria-label="امتیاز ۵ از ۵">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «برای جراحی دندان عقل نهفته مراجعه کردم؛ با مهارت بالای دکتر عباسیان راد بسیار سریع و بدون دردسر انجام شد. حتماً به دوستان و خانواده پیشنهاد می‌کنم.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#5F7161] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">ا ک</div>
+                  <div>
+                    <h3 class="font-bold text-sm text-[#2C3639]">امیر کریمی</h3>
+                    <p class="text-xs text-[#6D6D6D]">جراحی دندان عقل</p>
+                  </div>
+                </div>
+              </article>
             </div>
-            <div class="flex gap-8 md:gap-14 pr-8 md:pr-14 items-center shrink-0" aria-hidden="true">
-              <div class="flex flex-col items-center gap-2 shrink-0">
-                <div class="insurance-icon"><img src="/logos/parsian.png" data-insurance-name="بیمه پارسیان" alt="" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه پارسیان</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0">
-                <div class="insurance-icon"><img src="/logos/kosar.png" data-insurance-name="بیمه کوثر" alt="" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه کوثر</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0">
-                <div class="insurance-icon"><img src="/logos/mellat.png" data-insurance-name="بیمه ملت" alt="" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه ملت</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0">
-                <div class="insurance-icon"><img src="/logos/karafarin.png" data-insurance-name="بیمه کارآفرین" alt="" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه کارآفرین</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0">
-                <div class="insurance-icon"><img src="/logos/novin.png" data-insurance-name="بیمه نوین" alt="" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه نوین</span>
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0">
-                <div class="insurance-icon"><img src="/logos/moallem.png" data-insurance-name="بیمه معلم" alt="" width="48" height="48" decoding="async" class="w-12 h-12 object-contain" /></div>
-                <span class="text-xs font-medium text-[#5C5B57] whitespace-nowrap" dir="rtl">بیمه معلم</span>
-              </div>
+
+            <!-- Set 2 (Zero-JS Fallback Duplicate) -->
+            <div class="flex gap-6 pr-6 shrink-0" dir="rtl" aria-hidden="true">
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «من همیشه از دندانپزشکی می‌ترسیدم اما محیط آرام و برخورد فوق‌العاده دکتر عباسیان راد باعث شد کاملاً استرسم را فراموش کنم. کار لمینت من بی‌نظیر و بسیار طبیعی انجام شد.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#5F7161] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">م ع</div>
+                  <div>
+                    <div class="font-bold text-sm text-[#2C3639]">مریم علیپور</div>
+                    <p class="text-xs text-[#6D6D6D]">درمان لمینت و زیبایی</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «عصب‌کشی و روکش زیرکونیوم دندانم را اینجا انجام دادم. بدون هیچ دردی کارم انجام شد و از دقت، حوصله و کیفیت متریال پزشک بسیار راضی هستم.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#2C3639] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">ع ن</div>
+                  <div>
+                    <div class="font-bold text-sm text-[#2C3639]">علی ناصری</div>
+                    <p class="text-xs text-[#6D6D6D]">درمان ریشه و روکش</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «ایمپلنت دندان برای پدرم انجام شد. برخورد محترمانه، تمیزی مطب و پیگیری‌های طول درمان واقعاً جای تشکر دارد. بهترین تجربه دندانپزشکی در سعادت آباد بود.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#5F7161] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">س ر</div>
+                  <div>
+                    <div class="font-bold text-sm text-[#2C3639]">سارا رضایی</div>
+                    <p class="text-xs text-[#6D6D6D]">درمان ایمپلنت دندان</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="w-[300px] sm:w-[360px] bg-[#FAF9F6] border border-[#E8E4DE] rounded-3xl p-7 flex flex-col justify-between shrink-0">
+                <div>
+                  <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+                  <p class="text-sm md:text-[15px] text-[#5C5B57] leading-relaxed mb-6">
+                    «برای جراحی دندان عقل نهفته مراجعه کردم؛ با مهارت بالای دکتر عباسیان راد بسیار سریع و بدون دردسر انجام شد. حتماً به دوستان و خانواده پیشنهاد می‌کنم.»
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-[#E8E4DE]">
+                  <div class="w-10 h-10 bg-[#5F7161] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0">ا ک</div>
+                  <div>
+                    <div class="font-bold text-sm text-[#2C3639]">امیر کریمی</div>
+                    <p class="text-xs text-[#6D6D6D]">جراحی دندان عقل</p>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </div>

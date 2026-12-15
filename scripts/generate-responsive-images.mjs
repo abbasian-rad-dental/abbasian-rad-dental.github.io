@@ -10,6 +10,7 @@ await fs.mkdir(outDir, { recursive: true });
 
 const images = [
   { file: 'clinic-hero-operatory.jpg', name: 'clinic-hero', widths: [480, 800, 1200] },
+  { file: 'doctor-clinic-hero.jpg', name: 'doctor-clinic-hero', widths: [400, 640, 960] },
   { file: 'clinic-consultation-desk.jpg', name: 'clinic-consultation', widths: [480, 800, 1200] },
   { file: 'clinic-equipment-suite.jpg', name: 'clinic-equipment', widths: [480, 800, 1200] },
   { file: 'clinic-waiting-lounge.jpg', name: 'clinic-waiting', widths: [480, 800, 1200] },
